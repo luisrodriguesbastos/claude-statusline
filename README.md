@@ -3,8 +3,8 @@
 Status line de duas linhas para o Claude Code:
 
 ```
-🤖 Sonnet 5 [high]  🧠 62%  💰 $1.23
-📁 projects  🌿 main  📊 ████████░░ 83%  ⏰ 16:02 (UTC-3)
+🤖 Sonnet 5 [high] | 🧠 62% | 💰 $1.23
+📁 projects | 🌿 main | 📊 ████████░░ 83% | ⏰ 16:02 (UTC-3)
 ```
 
 - **Linha 1**: modelo + effort, uso de contexto (número colorido, sem barra) e custo da sessão.
