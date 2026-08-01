@@ -48,11 +48,11 @@ label="🤖 $model"
 
 line1="$label"
 if [ -n "$ctx_pct" ]; then
-  line1="$line1  🧠 $(make_pct "$ctx_pct")"
+  line1="$line1 | 🧠 $(make_pct "$ctx_pct")"
 fi
 if [ -n "$cost" ]; then
   cost_fmt=$(LC_NUMERIC=C printf '%.2f' "$cost" 2>/dev/null)
-  line1="$line1  💰 \$${cost_fmt}"
+  line1="$line1 | 💰 \$${cost_fmt}"
 fi
 
 # --- line 2: cwd | git branch | rate limit bar | 5h reset in UTC-3 ---
@@ -64,13 +64,13 @@ fi
 
 line2="📁 ${cwd:+$(basename "$cwd")}"
 [ -z "$cwd" ] && line2="📁 ?"
-[ -n "$branch" ] && line2="$line2  🌿 $branch"
+[ -n "$branch" ] && line2="$line2 | 🌿 $branch"
 if [ -n "$rl_pct" ]; then
-  line2="$line2  📊 $(make_bar "$rl_pct")"
+  line2="$line2 | 📊 $(make_bar "$rl_pct")"
 fi
 if [ -n "$rl_reset" ]; then
   reset_utc3=$(date -u -d "@$((rl_reset - 10800))" +%H:%M 2>/dev/null)
-  [ -n "$reset_utc3" ] && line2="$line2  ⏰ ${reset_utc3} (UTC-3)"
+  [ -n "$reset_utc3" ] && line2="$line2 | ⏰ ${reset_utc3} (UTC-3)"
 fi
 
 printf "%s\n%s" "$line1" "$line2"
