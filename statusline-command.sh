@@ -51,7 +51,10 @@ if [ -n "$ctx_pct" ]; then
   line1="$line1 | 🧠 $(make_pct "$ctx_pct")"
 fi
 if [ -n "$cost" ]; then
-  cost_fmt=$(LC_NUMERIC=C printf '%.2f' "$cost" 2>/dev/null)
+  # awk em vez do printf embutido: no bash 3.2 (padrão do macOS) o prefixo
+  # LC_NUMERIC=C não afeta o builtin, e em locale de vírgula decimal o
+  # valor sai como 0,00
+  cost_fmt=$(LC_ALL=C awk -v c="$cost" 'BEGIN{printf "%.2f", c}' 2>/dev/null)
   line1="$line1 | 💰 \$${cost_fmt}"
 fi
 
@@ -68,8 +71,10 @@ line2="📁 ${cwd:+$(basename "$cwd")}"
 if [ -n "$rl_pct" ]; then
   line2="$line2 | 📊 $(make_bar "$rl_pct")"
 fi
-if [ -n "$rl_reset" ]; then
-  reset_utc3=$(date -u -d "@$((rl_reset - 10800))" +%H:%M 2>/dev/null)
+if [ -n "$rl_reset" ] && [ -z "${rl_reset//[0-9]/}" ]; then
+  reset_epoch=$((rl_reset - 10800))
+  # BSD date (macOS) usa -r <epoch>; GNU date (Linux) usa -d @<epoch>
+  reset_utc3=$(date -u -r "$reset_epoch" +%H:%M 2>/dev/null || date -u -d "@$reset_epoch" +%H:%M 2>/dev/null)
   [ -n "$reset_utc3" ] && line2="$line2 | ⏰ ${reset_utc3} (UTC-3)"
 fi
 
